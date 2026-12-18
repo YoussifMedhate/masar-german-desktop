@@ -36,6 +36,13 @@ internal static class Program
         window.Height = 820;
         window.Show();
 
+        if (args.Contains("--icon"))
+        {
+            IconShot.Render(Path.Combine(output, "icon.png"));
+            Console.WriteLine("icon");
+            return;
+        }
+
         void Shot(string name)
         {
             var frame = window.CaptureRenderedFrame();
