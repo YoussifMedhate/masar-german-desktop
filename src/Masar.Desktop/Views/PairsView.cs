@@ -12,7 +12,7 @@ namespace Masar.Desktop.Views;
 /// </summary>
 public static class PairsView
 {
-    public static Control Build(AppCtx ctx) => new PairsScreen(ctx).Build();
+    public static Control Build(AppCtx ctx) => ctx.Cached("pairs", () => new PairsScreen(ctx)).Build();
 }
 
 internal sealed class PairsScreen

@@ -14,4 +14,20 @@ public sealed class AppCtx
     public required Action<string> Toast { get; init; }
     public required Action Rebuild { get; init; }
     public required Action ApplyTheme { get; init; }
+
+    /// <summary>
+    /// The live instance of each stateful screen. A screen that keeps state —
+    /// a checkpoint's score, an exercise's place, a sitting's index — must be
+    /// the same object after a redraw, or the redraw would start it over. The
+    /// cache is emptied whenever the navigation stack changes.
+    /// </summary>
+    public Dictionary<string, object> ScreenCache { get; } = new();
+
+    public T Cached<T>(string key, Func<T> create) where T : class
+    {
+        if (ScreenCache.TryGetValue(key, out var existing) && existing is T typed) return typed;
+        var created = create();
+        ScreenCache[key] = created;
+        return created;
+    }
 }

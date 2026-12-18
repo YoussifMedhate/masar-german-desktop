@@ -15,6 +15,9 @@ public sealed class Navigator
 
     public event Action? Changed;
 
+    /// <summary>Raised when a screen is opened or closed, not when it redraws.</summary>
+    public event Action? StackChanged;
+
     public bool CanGoBack => _stack.Count > 1;
 
     public string Title => _stack.Count == 0 ? string.Empty : _stack[^1].Title;
@@ -23,12 +26,14 @@ public sealed class Navigator
     {
         _stack.Clear();
         _stack.Add((title, build));
+        StackChanged?.Invoke();
         Render();
     }
 
     public void Push(string title, Func<Control> build)
     {
         _stack.Add((title, build));
+        StackChanged?.Invoke();
         Render();
     }
 
@@ -36,6 +41,7 @@ public sealed class Navigator
     {
         if (_stack.Count <= 1) return;
         _stack.RemoveAt(_stack.Count - 1);
+        StackChanged?.Invoke();
         Render();
     }
 

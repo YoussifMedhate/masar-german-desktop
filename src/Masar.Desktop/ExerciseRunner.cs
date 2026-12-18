@@ -35,6 +35,9 @@ public sealed class ExerciseRunner : UserControl
         Render();
     }
 
+    /// <summary>Where the session is, for the tests.</summary>
+    public int Index => _index;
+
     private void Render() => Content = Build();
 
     private Control Build()

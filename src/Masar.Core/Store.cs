@@ -710,8 +710,13 @@ public sealed class Store
             foreach (var state in Words.Values)
             {
                 var card = state.Card;
-                if (card?.LastReview is null || card.Reviews != 1) continue;
-                if (Text.DayKey(card.LastReview.Value) == Text.DayKey(Now)) count++;
+                if (card is null) continue;
+                // The day the card entered the schedule, not the day of its
+                // latest answer: otherwise answering a word again today frees a
+                // place in the cap and more new words slip in.
+                var introduced = card.FirstReview ?? card.LastReview;
+                if (introduced is null) continue;
+                if (Text.DayKey(introduced.Value) == Text.DayKey(Now)) count++;
             }
             return count;
         }

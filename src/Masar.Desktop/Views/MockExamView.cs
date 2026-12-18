@@ -14,7 +14,8 @@ namespace Masar.Desktop.Views;
 /// </summary>
 public static class MockExamView
 {
-    public static Control Build(AppCtx ctx, Level level) => new MockExamScreen(ctx, level).Build();
+    public static Control Build(AppCtx ctx, Level level) =>
+        ctx.Cached("exam:" + level.Code, () => new MockExamScreen(ctx, level)).Build();
 }
 
 internal sealed class MockExamScreen

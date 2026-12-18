@@ -9,7 +9,8 @@ namespace Masar.Desktop.Views;
 /// <summary>One graded text: the text itself, then its questions, then the score.</summary>
 public static class ReadingTextView
 {
-    public static Control Build(AppCtx ctx, ReadingText text) => new ReadingScreen(ctx, text).Build();
+    public static Control Build(AppCtx ctx, ReadingText text) =>
+        ctx.Cached("reading:" + text.Id, () => new ReadingScreen(ctx, text)).Build();
 }
 
 internal sealed class ReadingScreen

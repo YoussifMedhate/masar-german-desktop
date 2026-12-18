@@ -14,7 +14,8 @@ namespace Masar.Desktop.Views;
 /// </summary>
 public static class LessonTasksView
 {
-    public static Control Build(AppCtx ctx, Lesson lesson) => new TasksScreen(ctx, lesson).Build();
+    public static Control Build(AppCtx ctx, Lesson lesson) =>
+        ctx.Cached("tasks:" + lesson.Id, () => new TasksScreen(ctx, lesson)).Build();
 }
 
 internal sealed class TasksScreen

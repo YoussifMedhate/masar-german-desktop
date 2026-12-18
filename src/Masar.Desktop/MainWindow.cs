@@ -79,6 +79,8 @@ public sealed class MainWindow : Window
             ApplyTheme = ApplyAppearance,
         };
 
+        navigator.StackChanged += () => _context.ScreenCache.Clear();
+
         _back = Ui.Btn("رجوع", () => navigator.Back(), BtnKind.Quiet, small: true);
         _back.IsVisible = false;
 

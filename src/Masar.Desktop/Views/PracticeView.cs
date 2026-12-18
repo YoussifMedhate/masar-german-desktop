@@ -7,5 +7,5 @@ namespace Masar.Desktop.Views;
 public static class PracticeView
 {
     public static Control Build(AppCtx ctx, Lesson lesson) =>
-        new ExerciseRunner(ctx, "تمرين الإنتاج", Practice.Build(lesson, new Random()), "خلصت — ارجع للدرس");
+        ctx.Cached("practice:" + lesson.Id, () => new ExerciseRunner(ctx, "تمرين الإنتاج", Practice.Build(lesson, new Random()), "خلصت — ارجع للدرس"));
 }

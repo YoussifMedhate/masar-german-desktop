@@ -8,7 +8,10 @@ public static class RulePracticeView
 {
     public static Control Build(AppCtx ctx, string rule)
     {
-        var exercises = Grammar.RulePractice(ctx.Store.Lessons, rule, 10, new Random());
-        return new ExerciseRunner(ctx, Grammar.RuleLabel(rule), exercises, "خلصت — ارجع للقواعد");
+        return ctx.Cached("rule:" + rule, () =>
+        {
+            var exercises = Grammar.RulePractice(ctx.Store.Lessons, rule, 10, new Random());
+            return new ExerciseRunner(ctx, Grammar.RuleLabel(rule), exercises, "خلصت — ارجع للقواعد");
+        });
     }
 }

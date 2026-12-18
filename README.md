@@ -6,7 +6,7 @@
   <p><em>The German course for Arabic speakers, from the alphabet to a B1 mock exam, as an offline .NET desktop app.</em></p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-1.0.1-127A5B" alt="version 1.0.1">
+    <img src="https://img.shields.io/badge/version-1.0.2-127A5B" alt="version 1.0.2">
     <img src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet" alt=".NET 8">
     <img src="https://img.shields.io/badge/Avalonia-11.3-8B44AC" alt="Avalonia 11.3">
     <img src="https://img.shields.io/badge/platform-Windows%20x64-0078D4?logo=windows" alt="Windows x64">
@@ -329,10 +329,11 @@ the progress file stays exactly the phone's.
 <details>
 <summary><b>What the tests cover, and how to run them</b></summary>
 
-25 tests in `tests/Masar.Core.Tests`, run against the core library with no UI:
+40 tests in two projects. `tests/Masar.Core.Tests` runs against the core library with no UI; `tests/Masar.Desktop.Tests` drives the real window headlessly.
 
 ```bash
-dotnet test
+dotnet test tests/Masar.Core.Tests
+dotnet test tests/Masar.Desktop.Tests
 ```
 
 They cover the scheduler (a first answer schedules a card forward, a forgotten
@@ -348,6 +349,14 @@ exam screens:
   new-word figure never exceeds the cap while his own words are counted apart.
 - `ExamPlanTests` pins that the written and speaking times are counted apart,
   that the header label names both, and that speaking is never scored.
+- `CapTests` pins the daily new-word cap: answering one of today's new words
+  again does not free a place, and the next day starts with a full allowance.
+
+The desktop tests render the real window at 1228x691 (a 1920x1080 laptop at 125%
+Windows scaling) and at 900x600, and assert that no screen needs horizontal
+scrolling, that every sidebar section is reachable, that no card is nested in
+another card, and that a stateful screen keeps its place across a redraw while a
+screen opened again starts fresh.
 
 </details>
 
@@ -358,11 +367,13 @@ exam screens:
 <details>
 <summary><b>Current version and what landed</b></summary>
 
-Current: **1.0.1**.
+Current: **1.0.2**.
 
 | Version | What landed |
 | --- | --- |
 | 1.0.0 | The whole course on Windows: levels, lessons with the printed book and the videos, sittings, the recall check, FSRS-5 review with the daily cap and the session cap, grammar cards, the CEFR passport, unit checkpoints, graded reading and listening, production practice, shadowing, minimal pairs, your own words, search, Anki export, the timed mock exam, the placement test, error diagnosis, XP and stats, the daily plan, backup with five rolling copies, and the reminder through Task Scheduler. |
+
+| 1.0.2 | Review pass at 125% scaling: the sidebar fits without scrolling, word rows are a single card, the printed-book page range keeps its order, the book panel says «افتح», and the German example inside a field hint no longer drags the Arabic brackets. Behaviour: a checkpoint, an exercise, a reading text and a mock exam keep their place across a redraw instead of restarting; the daily new-card cap holds for the whole day even when a new word is answered again. |
 
 | 1.0.1 | The three review and exam figures fixed and pinned by tests: the schedule total and one sitting are labelled apart, the daily new-word figure can no longer read over its cap, and the mock exam header says the 65 minutes are the scored sections, with speaking on top. App icon, a PowerShell installer and an Inno Setup script. |
 

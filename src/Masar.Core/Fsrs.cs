@@ -103,7 +103,8 @@ public sealed class Fsrs
                 lapses: grade == Grade.Again ? 1 : 0,
                 lastReview: now,
                 due: now.AddDays(IntervalDays(stability)),
-                lastGrade: grade);
+                lastGrade: grade,
+                firstReview: card.FirstReview ?? now);
         }
         var elapsed = (now - (card.LastReview ?? now)).TotalHours / 24;
         var recall = Retrievability(elapsed <= 0 ? 0.01 : elapsed, card.Stability);
@@ -116,7 +117,8 @@ public sealed class Fsrs
             lapses: card.Lapses + (grade == Grade.Again ? 1 : 0),
             lastReview: now,
             due: now.AddDays(IntervalDays(nextStability)),
-            lastGrade: grade);
+            lastGrade: grade,
+            firstReview: card.FirstReview ?? card.LastReview ?? now);
     }
 }
 
@@ -130,8 +132,10 @@ public sealed class FsrsCard
         int reviews = 0,
         int lapses = 0,
         DateTime? lastReview = null,
-        Grade? lastGrade = null)
+        Grade? lastGrade = null,
+        DateTime? firstReview = null)
     {
+        FirstReview = firstReview;
         Stability = stability;
         Difficulty = difficulty;
         Due = due;
@@ -147,7 +151,9 @@ public sealed class FsrsCard
         Js.DateOr(json, "due", new DateTime(2000, 1, 1)),
         Js.I(json, "n"),
         Js.I(json, "l"),
-        Js.Date(json["last"]));
+        Js.Date(json["last"]),
+        null,
+        Js.Date(json["first"]));
 
     public double Stability { get; }
     public double Difficulty { get; }
@@ -155,6 +161,13 @@ public sealed class FsrsCard
     public int Reviews { get; }
     public int Lapses { get; }
     public DateTime? LastReview { get; }
+
+    /// <summary>
+    /// When the card first entered the schedule. The daily new-card cap counts
+    /// words introduced today, so a card answered a second time the same day
+    /// must not fall out of that count and free the cap up again.
+    /// </summary>
+    public DateTime? FirstReview { get; }
     public Grade? LastGrade { get; }
 
     public bool IsNew => Reviews == 0;
@@ -166,14 +179,16 @@ public sealed class FsrsCard
         int? reviews = null,
         int? lapses = null,
         DateTime? lastReview = null,
-        Grade? lastGrade = null) => new(
+        Grade? lastGrade = null,
+        DateTime? firstReview = null) => new(
         stability ?? Stability,
         difficulty ?? Difficulty,
         due ?? Due,
         reviews ?? Reviews,
         lapses ?? Lapses,
         lastReview ?? LastReview,
-        lastGrade ?? LastGrade);
+        lastGrade ?? LastGrade,
+        firstReview ?? FirstReview);
 
     public JsonObject ToJson()
     {
@@ -186,6 +201,7 @@ public sealed class FsrsCard
             ["l"] = Lapses,
         };
         if (LastReview is not null) json["last"] = Js.Iso(LastReview.Value);
+        if (FirstReview is not null) json["first"] = Js.Iso(FirstReview.Value);
         return json;
     }
 }

@@ -13,7 +13,8 @@ namespace Masar.Desktop.Views;
 /// </summary>
 public static class CheckpointView
 {
-    public static Control Build(AppCtx ctx, Level level, Unit unit) => new CheckpointScreen(ctx, level, unit).Build();
+    public static Control Build(AppCtx ctx, Level level, Unit unit) =>
+        ctx.Cached("checkpoint:" + level.Code + ":" + unit.From, () => new CheckpointScreen(ctx, level, unit)).Build();
 }
 
 internal sealed class CheckpointScreen
@@ -40,6 +41,11 @@ internal sealed class CheckpointScreen
     }
 
     private string Skill => _phase;
+
+    /// <summary>Where the checkpoint is, for the tests.</summary>
+    public int Step => _index[Skill];
+
+    public string Phase => _phase;
 
     private Word? Current =>
         _words.Count == 0 ? null : _words[(_index[Skill] * 7 + 3) % _words.Count];

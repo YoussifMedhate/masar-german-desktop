@@ -13,10 +13,11 @@ namespace Masar.Desktop.Views;
 /// </summary>
 public static class LessonView
 {
-    public static Control Build(AppCtx ctx, Lesson lesson) => new LessonScreen(ctx, lesson).Build();
+    public static Control Build(AppCtx ctx, Lesson lesson) =>
+        ctx.Cached("lesson:" + lesson.Id, () => new LessonScreen(ctx, lesson)).Build();
 }
 
-internal sealed class LessonScreen
+public sealed class LessonScreen
 {
     private readonly AppCtx _ctx;
     private readonly Lesson _lesson;
@@ -30,6 +31,13 @@ internal sealed class LessonScreen
     }
 
     private Store Store => _ctx.Store;
+
+    /// <summary>The sitting on screen. Kept on the instance, which the screen cache keeps alive.</summary>
+    public int Session
+    {
+        get => _session;
+        set => _session = Math.Clamp(value, 0, _lesson.Sessions.Count - 1);
+    }
 
     public Control Build()
     {
