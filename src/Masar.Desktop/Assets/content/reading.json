@@ -1,0 +1,424 @@
+{
+ "a1": [
+  {
+   "id": "a1-lesen-1",
+   "kind": "lesen",
+   "title": "يومي",
+   "titleDe": "Mein Tag",
+   "lines": [
+    "Ich heiße Anna und wohne in Köln.",
+    "Ich stehe um sieben Uhr auf und frühstücke mit meiner Familie.",
+    "Um acht Uhr fahre ich mit dem Bus zur Arbeit.",
+    "Ich arbeite in einem Büro und esse um zwölf Uhr zu Mittag.",
+    "Am Abend koche ich oder ich lese ein Buch."
+   ],
+   "questions": [
+    {
+     "q": "فين آنا بتسكن؟",
+     "options": [
+      "في برلين",
+      "في كولونيا",
+      "في ميونخ"
+     ],
+     "answer": 1,
+     "why": "أول جملة: «Ich heiße Anna und wohne in Köln» — كولونيا."
+    },
+    {
+     "q": "بتفطر مع مين؟",
+     "options": [
+      "مع عيلتها",
+      "مع زمايلها",
+      "لوحدها"
+     ],
+     "answer": 0,
+     "why": "«frühstücke mit meiner Familie» — الفطار مع العيلة."
+    },
+    {
+     "q": "بتروح الشغل إزاي؟",
+     "options": [
+      "بالعربية",
+      "بالأتوبيس",
+      "بالقطر"
+     ],
+     "answer": 1,
+     "why": "«fahre ich mit dem Bus zur Arbeit» — بالأتوبيس."
+    }
+   ]
+  },
+  {
+   "id": "a1-lesen-2",
+   "kind": "lesen",
+   "title": "في السوبر ماركت",
+   "titleDe": "Im Supermarkt",
+   "lines": [
+    "Ali geht in den Supermarkt.",
+    "Er braucht Brot, Milch und drei Äpfel.",
+    "Die Milch kostet zwei Euro.",
+    "Das Brot ist heute nicht da.",
+    "Ali kauft Milch und Äpfel und geht nach Hause."
+   ],
+   "questions": [
+    {
+     "q": "علي محتاج إيه؟",
+     "options": [
+      "عيش ولبن وتفاح",
+      "جبنة وبيض",
+      "عيش وشاي"
+     ],
+     "answer": 0,
+     "why": "«Er braucht Brot, Milch und drei Äpfel» — عيش ولبن وتفاح."
+    },
+    {
+     "q": "اللبن بكام؟",
+     "options": [
+      "يورو",
+      "اتنين يورو",
+      "تلاتة يورو"
+     ],
+     "answer": 1,
+     "why": "«Die Milch kostet zwei Euro» — اتنين يورو."
+    },
+    {
+     "q": "ليه علي مجابش عيش؟",
+     "options": [
+      "العيش مش موجود النهاردة",
+      "العيش غالي",
+      "نسي يشتريه"
+     ],
+     "answer": 0,
+     "why": "«Das Brot ist heute nicht da» — العيش مش موجود النهاردة."
+    }
+   ]
+  },
+  {
+   "id": "a1-hoeren-1",
+   "kind": "hoeren",
+   "title": "في المحطة",
+   "titleDe": "Am Bahnhof",
+   "lines": [
+    "Achtung, eine Durchsage: Der Zug nach Berlin fährt heute von Gleis fünf.",
+    "Der Zug kommt in zehn Minuten.",
+    "Fahrgäste nach Hamburg bitte zu Gleis acht."
+   ],
+   "questions": [
+    {
+     "q": "قطر برلين بيقف على رصيف كام؟",
+     "options": [
+      "رصيف 5",
+      "رصيف 8",
+      "رصيف 10"
+     ],
+     "answer": 0,
+     "why": "«Der Zug nach Berlin fährt heute von Gleis fünf» — رصيف 5."
+    },
+    {
+     "q": "القطر بيوصل بعد قد إيه؟",
+     "options": [
+      "بعد عشر دقايق",
+      "بعد نص ساعة",
+      "دلوقتي حالًا"
+     ],
+     "answer": 0,
+     "why": "«Der Zug kommt in zehn Minuten» — بعد عشر دقايق."
+    },
+    {
+     "q": "مسافري هامبورج يروحوا فين؟",
+     "options": [
+      "رصيف 5",
+      "رصيف 8",
+      "رصيف 2"
+     ],
+     "answer": 1,
+     "why": "«Fahrgäste nach Hamburg bitte zu Gleis acht» — رصيف 8."
+    }
+   ]
+  }
+ ],
+ "a2": [
+  {
+   "id": "a2-lesen-1",
+   "kind": "lesen",
+   "title": "رسالة عن شقة",
+   "titleDe": "Eine E-Mail über die Wohnung",
+   "lines": [
+    "Hallo Sara,",
+    "ich habe endlich eine Wohnung gefunden! Sie ist im dritten Stock und hat zwei Zimmer, eine Küche und einen Balkon.",
+    "Die Miete kostet 640 Euro, das ist für diese Gegend sehr günstig.",
+    "Die Wohnung liegt direkt am Park, deshalb ist es hier ruhig.",
+    "Ich ziehe am ersten Mai ein und brauche Hilfe mit den Möbeln.",
+    "Kommst du am Wochenende vorbei?",
+    "Viele Grüße, Yara"
+   ],
+   "questions": [
+    {
+     "q": "الشقة في أي دور؟",
+     "options": [
+      "الدور الأول",
+      "الدور التاني",
+      "الدور التالت"
+     ],
+     "answer": 2,
+     "why": "«Sie ist im dritten Stock» — الدور التالت."
+    },
+    {
+     "q": "ليه يارا شايفة الإيجار كويس؟",
+     "options": [
+      "لأنه رخيص بالنسبة للمنطقة",
+      "لأنه شامل الكهربا",
+      "لأنه من غير تأمين"
+     ],
+     "answer": 0,
+     "why": "«das ist für diese Gegend sehr günstig» — رخيص بالنسبة للمنطقة."
+    },
+    {
+     "q": "يارا بتطلب من سارة إيه؟",
+     "options": [
+      "تفضل تسكن معاها",
+      "تساعدها في العفش",
+      "تسلفها فلوس"
+     ],
+     "answer": 1,
+     "why": "«brauche Hilfe mit den Möbeln. Kommst du am Wochenende vorbei?» — مساعدة في العفش."
+    }
+   ]
+  },
+  {
+   "id": "a2-lesen-2",
+   "kind": "lesen",
+   "title": "ويك إند في هامبورج",
+   "titleDe": "Ein Wochenende in Hamburg",
+   "lines": [
+    "Am Freitagabend sind wir mit dem Zug nach Hamburg gefahren.",
+    "Die Fahrt hat drei Stunden gedauert.",
+    "Am Samstag haben wir den Hafen besucht und sind mit einer Fähre über die Elbe gefahren.",
+    "Leider hat es am Sonntag geregnet, deshalb sind wir im Museum geblieben.",
+    "Das Museum war voll, aber der Eintritt war frei.",
+    "Am Montagmorgen mussten wir früh aufstehen, weil unser Zug um sechs Uhr abfuhr."
+   ],
+   "questions": [
+    {
+     "q": "الرحلة استمرت قد إيه؟",
+     "options": [
+      "ساعتين",
+      "تلات ساعات",
+      "أربع ساعات"
+     ],
+     "answer": 1,
+     "why": "«Die Fahrt hat drei Stunden gedauert» — تلات ساعات."
+    },
+    {
+     "q": "عملوا إيه يوم السبت؟",
+     "options": [
+      "زاروا الميناء وركبوا معدية",
+      "راحوا المتحف",
+      "قعدوا في الفندق"
+     ],
+     "answer": 0,
+     "why": "«Am Samstag haben wir den Hafen besucht und sind mit einer Fähre gefahren» — الميناء والمعدية."
+    },
+    {
+     "q": "ليه راحوا المتحف؟",
+     "options": [
+      "لأنه كان مجاني",
+      "لأن الدنيا كانت بتمطر",
+      "لأنهم حبوا المتحف"
+     ],
+     "answer": 1,
+     "why": "«Leider hat es am Sonntag geregnet, deshalb sind wir im Museum geblieben» — عشان المطر."
+    }
+   ]
+  },
+  {
+   "id": "a2-hoeren-1",
+   "kind": "hoeren",
+   "title": "رسالة على الرد الآلي",
+   "titleDe": "Nachricht auf dem Anrufbeantworter",
+   "lines": [
+    "Guten Tag, hier ist Praxis Doktor Weber.",
+    "Ihr Termin am Donnerstag um 15 Uhr muss leider verschoben werden.",
+    "Der neue Termin ist am Freitag um 9 Uhr 30.",
+    "Bitte bringen Sie Ihre Versichertenkarte mit.",
+    "Wenn der Termin nicht passt, rufen Sie uns bitte bis Mittwoch an."
+   ],
+   "questions": [
+    {
+     "q": "الموعد القديم كان إمتى؟",
+     "options": [
+      "الخميس الساعة 3",
+      "الجمعة الساعة 9:30",
+      "الأربع الساعة 5"
+     ],
+     "answer": 0,
+     "why": "«Ihr Termin am Donnerstag um 15 Uhr muss verschoben werden» — الخميس 3 العصر."
+    },
+    {
+     "q": "الموعد الجديد إمتى؟",
+     "options": [
+      "الخميس الساعة 9:30",
+      "الجمعة الساعة 9:30",
+      "الجمعة الساعة 10"
+     ],
+     "answer": 1,
+     "why": "«Der neue Termin ist am Freitag um 9 Uhr 30» — الجمعة 9:30."
+    },
+    {
+     "q": "لو الموعد مش مناسب، لازم تعمل إيه؟",
+     "options": [
+      "تتصل قبل يوم الأربع",
+      "تتصل بعد الجمعة",
+      "تروح من غير ميعاد"
+     ],
+     "answer": 0,
+     "why": "«rufen Sie uns bitte bis Mittwoch an» — تتصل قبل الأربع (Mittwoch)."
+    }
+   ]
+  }
+ ],
+ "b1": [
+  {
+   "id": "b1-lesen-1",
+   "kind": "lesen",
+   "title": "الشغل من البيت",
+   "titleDe": "Homeoffice",
+   "lines": [
+    "Immer mehr Firmen erlauben ihren Mitarbeitern, von zu Hause zu arbeiten.",
+    "Die Vorteile liegen auf der Hand: Der Weg zur Arbeit fällt weg, und viele Menschen können ihre Zeit besser einteilen.",
+    "Kritiker warnen jedoch davor, dass der Austausch im Team leidet, wenn man sich nie persönlich sieht.",
+    "Eine Studie aus dem letzten Jahr zeigt, dass Beschäftigte im Homeoffice zwar produktiver sind, sich aber häufiger einsam fühlen.",
+    "Deshalb bieten viele Unternehmen einen Kompromiss an: zwei Tage zu Hause, drei Tage im Büro."
+   ],
+   "questions": [
+    {
+     "q": "إيه الميزة اللي النص بيذكرها أول حاجة؟",
+     "options": [
+      "الوقت اللي بيتوفر في الطريق",
+      "الفلوس",
+      "الأكل في البيت"
+     ],
+     "answer": 0,
+     "why": "«Der Weg zur Arbeit fällt weg» — مشوار الشغل بيختفي."
+    },
+    {
+     "q": "المنتقدين خايفين من إيه؟",
+     "options": [
+      "إن التواصل في الفريق يتأثر",
+      "إن الإنتاجية تقل",
+      "إن الشغل يخلص بسرعة"
+     ],
+     "answer": 0,
+     "why": "«dass der Austausch im Team leidet» — التواصل في الفريق."
+    },
+    {
+     "q": "الدراسة بتقول حاجة عن الناس اللي بتشتغل من البيت؟",
+     "options": [
+      "بينتجوا أكتر بس بيحسوا بالوحدة أكتر",
+      "بينتجوا أقل وبيحسوا بالوحدة",
+      "بينتجوا أكتر وبيحبوا الشغل أكتر"
+     ],
+     "answer": 0,
+     "why": "«produktiver sind, sich aber häufiger einsam fühlen» — إنتاجية أعلى ووحدة أكتر."
+    },
+    {
+     "q": "الشركات بتعمل حل وسط إيه؟",
+     "options": [
+      "يومين في البيت وتلاتة في المكتب",
+      "أسبوع في البيت وأسبوع في المكتب",
+      "الشغل من البيت بالكامل"
+     ],
+     "answer": 0,
+     "why": "«zwei Tage zu Hause, drei Tage im Büro» — يومين وتلاتة."
+    }
+   ]
+  },
+  {
+   "id": "b1-lesen-2",
+   "kind": "lesen",
+   "title": "تدريب في الخارج",
+   "titleDe": "Ein Praktikum im Ausland",
+   "lines": [
+    "Wer ein Praktikum im Ausland machen möchte, sollte sich früh bewerben.",
+    "Viele Betriebe entscheiden sechs bis acht Monate vorher, wen sie nehmen.",
+    "Neben einem Motivationsschreiben verlangen sie meistens einen Lebenslauf und Sprachkenntnisse auf mindestens B1-Niveau.",
+    "Ein Praktikum dauert in der Regel drei bis sechs Monate und wird oft schlecht oder gar nicht bezahlt.",
+    "Trotzdem lohnt es sich: Wer im Ausland gearbeitet hat, findet später leichter eine Stelle, weil Arbeitgeber Auslandserfahrung schätzen."
+   ],
+   "questions": [
+    {
+     "q": "لازم تتقدم قبل بداية التدريب بـ؟",
+     "options": [
+      "شهرين",
+      "من ستة لتمانية شهور",
+      "سنة كاملة"
+     ],
+     "answer": 1,
+     "why": "«sechs bis acht Monate vorher» — من ستة لتمانية شهور."
+    },
+    {
+     "q": "مستوى اللغة المطلوب على الأقل؟",
+     "options": [
+      "A2",
+      "B1",
+      "C1"
+     ],
+     "answer": 1,
+     "why": "«Sprachkenntnisse auf mindestens B1-Niveau» — B1 على الأقل."
+    },
+    {
+     "q": "التدريب بيتدفع فيه؟",
+     "options": [
+      "بيتدفع كويس",
+      "بيتدفع قليل أو ما بيتدفعش",
+      "دايمًا من غير فلوس"
+     ],
+     "answer": 1,
+     "why": "«wird oft schlecht oder gar nicht bezahlt» — قليل أو مفيش."
+    }
+   ]
+  },
+  {
+   "id": "b1-hoeren-1",
+   "kind": "hoeren",
+   "title": "إعلان في الراديو",
+   "titleDe": "Eine Ansage im Radio",
+   "lines": [
+    "Und nun ein Hinweis für alle, die am Samstag zum Stadtfest kommen wollen.",
+    "Das Fest beginnt um elf Uhr auf dem Marktplatz.",
+    "Wegen Bauarbeiten ist die Straßenbahnlinie drei den ganzen Tag unterbrochen.",
+    "Bitte benutzen Sie die Buslinien fünf und sieben.",
+    "Für Kinder gibt es ein Programm im Stadtpark, das bei Regen in die Turnhalle verlegt wird."
+   ],
+   "questions": [
+    {
+     "q": "الاحتفال بيبدأ إمتى وفين؟",
+     "options": [
+      "الساعة 11 في ساحة السوق",
+      "الساعة 3 في الحديقة",
+      "الساعة 7 في المدرسة"
+     ],
+     "answer": 0,
+     "why": "«Das Fest beginnt um elf Uhr auf dem Marktplatz» — 11 في ساحة السوق."
+    },
+    {
+     "q": "ليه الترام رقم 3 واقف؟",
+     "options": [
+      "عشان أعمال بناء",
+      "عشان عطل",
+      "عشان الاحتفال"
+     ],
+     "answer": 0,
+     "why": "«Wegen Bauarbeiten ist die Straßenbahnlinie drei unterbrochen» — أعمال بناء."
+    },
+    {
+     "q": "برنامج الأطفال بيروح فين لو الدنيا مطرت؟",
+     "options": [
+      "القاعة الرياضية",
+      "ساحة السوق",
+      "المدرسة"
+     ],
+     "answer": 0,
+     "why": "«bei Regen in die Turnhalle verlegt» — القاعة الرياضية."
+    }
+   ]
+  }
+ ]
+}

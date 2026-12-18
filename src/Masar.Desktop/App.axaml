@@ -1,0 +1,14 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Masar.Desktop.App"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="TextBlock">
+      <Setter Property="FontFamily" Value="avares://Masar.Desktop/Assets/Fonts#Cairo" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="FontFamily" Value="avares://Masar.Desktop/Assets/Fonts#Cairo" />
+    </Style>
+  </Application.Styles>
+</Application>
