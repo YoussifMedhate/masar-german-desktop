@@ -139,7 +139,7 @@ public static class Ui
 
     public static Border Card(Control child, bool alt = false, Thickness? padding = null, Color? background = null)
     {
-        return new Border
+        var card = new Border
         {
             Background = new SolidColorBrush(background ?? (alt ? P.CardAlt : P.Card)),
             BorderBrush = new SolidColorBrush(P.Border),
@@ -148,6 +148,8 @@ public static class Ui
             Padding = padding ?? new Thickness(14),
             Child = child,
         };
+        card.Classes.Add("card");
+        return card;
     }
 
     public static Border Clickable(Border card, Action onClick)

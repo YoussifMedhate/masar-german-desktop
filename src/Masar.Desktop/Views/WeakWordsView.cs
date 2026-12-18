@@ -27,12 +27,11 @@ public static class WeakWordsView
 
         foreach (var entry in words)
         {
-            stack.Children.Add(Ui.Card(Ui.Col(4,
-                WordCard.Build(ctx, entry.Word, showFavourite: false),
-                Ui.Row(10,
+            stack.Children.Add(WordCard.Build(ctx, entry.Word, showFavourite: false,
+                footer: Ui.Row(10,
                     Ui.Ar("غلط " + entry.State.Wrong + " مرة · صح " + entry.State.Right + " مرة", 11.5, null, palette.Muted),
                     Ui.Spacer(0),
-                    Ui.Ar("من: " + entry.Lesson.Title, 11, null, palette.Faint))), padding: new Thickness(10)));
+                    Ui.Ar("من: " + entry.Lesson.Title, 11, null, palette.Faint))));
         }
         return Ui.PageFrom(stack);
     }

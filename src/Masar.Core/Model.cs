@@ -200,8 +200,14 @@ public sealed class BookRange
     public int Start { get; }
     public int End { get; }
 
-    /// <summary>«صفحة 12» for one page, «صفحة 12–14» for a spread.</summary>
-    public string Label => Start == End ? "صفحة " + Start : "صفحة " + Start + "–" + End;
+    /// <summary>
+    /// «صفحة 12» for one page, «صفحة 12–14» for a spread. The numbers and the
+    /// dash are one left-to-right run: without the isolate the dash is neutral
+    /// and the range prints backwards (14–12) inside an Arabic line.
+    /// </summary>
+    public string Label => Start == End
+        ? "صفحة " + Text.Iso(Start.ToString())
+        : "صفحة " + Text.Iso(Start + "–" + End);
 }
 
 /// <summary>A lesson: its videos, its grammar notes, its words, and its pages in the printed book.</summary>

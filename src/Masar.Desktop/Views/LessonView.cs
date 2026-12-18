@@ -54,7 +54,7 @@ internal sealed class LessonScreen
                     Ui.Col(1,
                         Ui.Ar("الحصة في كتاب " + levelCode + " المطبوع", 13.5, FontWeight.Bold),
                         Ui.Ar(lesson.Book.Label + " · افتحها من هنا", 11.5, null, palette.Muted)),
-                    Ui.Ar("‹", 18, FontWeight.Bold, palette.Faint))),
+                    Ui.Ar("افتح", 12.5, FontWeight.Bold, palette.Accent))),
                 () => _ctx.Nav.Push("كتاب " + levelCode, () => BookPagesView.Build(_ctx, levelCode, lesson.Book!))));
 
         if (split)

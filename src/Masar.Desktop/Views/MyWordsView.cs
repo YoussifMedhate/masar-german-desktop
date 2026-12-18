@@ -18,9 +18,9 @@ public static class MyWordsView
             "الكلمات اللي بتضيفها بنفسك بتدخل المراجعة زي أي كلمة، ومن غير حد يومي.",
             store.OwnWords.Count == 0 ? "لسه مفيش كلمات" : Text.Counted(store.OwnWords.Count, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")));
 
-        var german = Ui.Field("الكلمة بالألماني، ومعاها الأداة لو اسم: die Übung");
+        var german = Ui.Field("الكلمة بالألماني، ومعاها الأداة لو اسم: " + Text.Iso("die Übung"));
         var arabic = Ui.Field("المعنى بالعربي");
-        var plural = Ui.Field("الجمع (اختياري): die Übungen");
+        var plural = Ui.Field("الجمع (اختياري): " + Text.Iso("die Übungen"));
         var example = Ui.Field("مثال بالألماني (اختياري)");
         var exampleAr = Ui.Field("ترجمة المثال (اختياري)");
 
@@ -43,15 +43,14 @@ public static class MyWordsView
 
         foreach (var word in store.OwnWords.ToList())
         {
-            var card = Ui.Card(Ui.Col(6,
-                WordCard.Build(ctx, word, showFavourite: false),
-                Ui.Btn("شيل الكلمة", () =>
-                {
-                    store.RemoveOwnWord(word);
-                    ctx.Toast("اتشالت، وجدولها معاها.");
-                    ctx.Nav.Refresh();
-                }, BtnKind.Danger, small: true)), padding: new Thickness(10));
-            stack.Children.Add(card);
+            // WordCard is already a card; the remove button goes inside it
+            // rather than around it, so the row is not a card in a card.
+            stack.Children.Add(WordCard.Build(ctx, word, showFavourite: false, footer: Ui.Btn("شيل الكلمة", () =>
+            {
+                store.RemoveOwnWord(word);
+                ctx.Toast("اتشالت، وجدولها معاها.");
+                ctx.Nav.Refresh();
+            }, BtnKind.Danger, small: true)));
         }
 
         return Ui.PageFrom(stack);

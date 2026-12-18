@@ -43,9 +43,8 @@ public static class SearchView
                 found.Count == 0 ? "مفيش نتايج" : Text.Counted(found.Count, "نتيجة واحدة", "نتيجتين", "نتايج", "نتيجة"),
                 found.Count == 0 ? "جرّب كلمة أقصر، أو بالعربي بدل الألماني." : "من " + store.ReviewLessons.Count + " درس ومجموعة كلمات"));
             foreach (var (lesson, word) in found.Take(60))
-                results.Children.Add(Ui.Card(Ui.Col(4,
-                    WordCard.Build(ctx, word, showFavourite: false),
-                    Ui.Ar("من: " + lesson.Title, 11, null, palette.Faint)), padding: new Thickness(10)));
+                results.Children.Add(WordCard.Build(ctx, word, showFavourite: false,
+                    footer: Ui.Ar("من: " + lesson.Title, 11, null, palette.Faint)));
         }
 
         field.TextChanged += (_, _) => Refresh();

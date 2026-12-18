@@ -135,7 +135,7 @@ public sealed class MainWindow : Window
         {
             Background = new SolidColorBrush(palette.Sidebar),
             Width = 232,
-            Padding = new Thickness(14, 20, 14, 16),
+            Padding = new Thickness(14, 16, 14, 12),
             Child = new DockPanel
             {
                 LastChildFill = true,
@@ -213,7 +213,7 @@ public sealed class MainWindow : Window
             Ui.Ar("A1 · A2 · B1", 10.5, null, palette.SidebarMuted));
         var brand = new Border
         {
-            Padding = new Thickness(6, 0, 6, 18),
+            Padding = new Thickness(6, 0, 6, 8),
             Child = Ui.Row(10, mark, stack),
         };
         return brand;
@@ -232,7 +232,7 @@ public sealed class MainWindow : Window
     {
         var palette = Palette.Current;
         _navList.Children.Clear();
-        _navList.Spacing = 2;
+        _navList.Spacing = 0;
         foreach (var (key, label, build) in _sections)
         {
             var selected = key == _current;
@@ -250,7 +250,8 @@ public sealed class MainWindow : Window
                 Background = new SolidColorBrush(selected ? palette.SidebarActive : Colors.Transparent),
                 HorizontalContentAlignment = HorizontalAlignment.Right,
                 HorizontalAlignment = HorizontalAlignment.Stretch,
-                Padding = new Thickness(12, 9),
+                Padding = new Thickness(12, 4),
+                MinHeight = 30,
                 CornerRadius = new CornerRadius(8),
                 Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
             };
@@ -259,6 +260,9 @@ public sealed class MainWindow : Window
             _navList.Children.Add(button);
         }
     }
+
+    /// <summary>The context a screen needs, for the layout tests.</summary>
+    public AppCtx ContextForTests => _context;
 
     /// <summary>Opens a pushed screen from the screenshot tool.</summary>
     public void PushForShot(string title, Func<AppCtx, Control> build) => _context.Nav.Push(title, () => build(_context));

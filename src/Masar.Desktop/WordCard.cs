@@ -9,7 +9,7 @@ namespace Masar.Desktop;
 /// <summary>One word as every screen shows it: German, meaning, IPA, the example, the grammar facts.</summary>
 public static class WordCard
 {
-    public static Control Build(AppCtx ctx, Word word, bool showFavourite = true, bool showSpeak = true)
+    public static Control Build(AppCtx ctx, Word word, bool showFavourite = true, bool showSpeak = true, Control? footer = null)
     {
         var store = ctx.Store;
         var palette = Palette.Current;
@@ -49,6 +49,11 @@ public static class WordCard
         }
         foreach (var detail in word.Details) stack.Children.Add(Ui.Ar(detail, 11.5, null, palette.Muted));
         foreach (var phrase in word.Redemittel) stack.Children.Add(Ui.De(phrase, 11.5, null, palette.Faint));
+        if (footer is not null)
+        {
+            stack.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(palette.Border) });
+            stack.Children.Add(footer);
+        }
 
         return Ui.Card(stack, padding: new Thickness(12, 10));
     }

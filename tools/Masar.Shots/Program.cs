@@ -14,6 +14,17 @@ internal static class Program
     public static void Main(string[] args)
     {
         var output = args.Length > 0 ? args[0] : "/tmp/shots";
+        var width = 1280.0;
+        var height = 820.0;
+        foreach (var arg in args)
+        {
+            if (arg.StartsWith("--size=", StringComparison.Ordinal))
+            {
+                var parts = arg[7..].Split('x');
+                width = double.Parse(parts[0]);
+                height = double.Parse(parts[1]);
+            }
+        }
         var seed = args.Contains("--demo");
         Directory.CreateDirectory(output);
 
@@ -32,8 +43,8 @@ internal static class Program
         Palette.Current = Palette.Light;
         var reading = Content.LoadReadingTexts(Path.Combine(contentDirectory, Content.ReadingFile));
         var window = new MainWindow(store, reading, contentDirectory);
-        window.Width = 1280;
-        window.Height = 820;
+        window.Width = width;
+        window.Height = height;
         window.Show();
 
         if (args.Contains("--icon"))
