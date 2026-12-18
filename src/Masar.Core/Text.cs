@@ -133,4 +133,22 @@ public static class Text
 
     /// <summary>The whole sentence for an empty state, with the icon name the phone uses.</summary>
     public static string Trim(string? value) => (value ?? string.Empty).Trim();
+
+    /// <summary>
+    /// Reads a reminder time the way someone types it: «19:00», «9:00» or
+    /// «9.30». Returns false instead of throwing, so a typo cannot take the
+    /// settings screen down.
+    /// </summary>
+    public static bool TryParseClock(string? value, out TimeSpan time)
+    {
+        time = TimeSpan.Zero;
+        var text = (value ?? string.Empty).Trim().Replace('.', ':');
+        if (text.Length == 0) return false;
+        var parts = text.Split(':');
+        if (parts.Length != 2) return false;
+        if (!int.TryParse(parts[0], out var hours) || !int.TryParse(parts[1], out var minutes)) return false;
+        if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return false;
+        time = new TimeSpan(hours, minutes, 0);
+        return true;
+    }
 }

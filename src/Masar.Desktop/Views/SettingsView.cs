@@ -91,8 +91,14 @@ public static class SettingsView
             Ui.Row(8, Ui.Ar("الميعاد", 12.5), time,
                 Ui.Btn("فعّل", () =>
                 {
-                    ctx.Settings.ReminderTime = string.IsNullOrWhiteSpace(time.Text) ? "19:00" : time.Text!.Trim();
-                    var ok = ctx.Services.SetReminder(TimeSpan.Parse(ctx.Settings.ReminderTime), true);
+                    // A typo in the time must say so, not take the screen down.
+                    if (!Text.TryParseClock(time.Text, out var at))
+                    {
+                        ctx.Toast("الوقت مش مفهوم. اكتبه بالشكل 19:00.");
+                        return;
+                    }
+                    var ok = ctx.Services.SetReminder(at, true);
+                    ctx.Settings.ReminderTime = at.ToString(@"hh\:mm");
                     ctx.Settings.ReminderEnabled = ok;
                     ctx.Settings.Save();
                     ctx.Toast(ok ? "اتسجل تذكير يومي الساعة " + ctx.Settings.ReminderTime + "." : "مقدرناش نسجل التذكير على الجهاز ده.");
