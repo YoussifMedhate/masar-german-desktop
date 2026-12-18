@@ -24,6 +24,7 @@ public sealed class MainWindow : Window
     private readonly TextBlock _toastText = new();
     private readonly DispatcherTimer _toastTimer = new();
     private readonly List<(string Key, string Label, Func<AppCtx, Control> Build)> _sections;
+    private readonly DesktopSettings _settings = new();
     private readonly StackPanel _navList = new();
     private string _current = "home";
 
@@ -69,10 +70,12 @@ public sealed class MainWindow : Window
             Store = store,
             Nav = navigator,
             Services = new Services(() => this),
+            Settings = _settings,
             ReadingTexts = readingTexts,
             ContentDirectory = contentDirectory,
             Toast = ShowToast,
             Rebuild = () => { BuildNav(); navigator.Refresh(); },
+            ApplyTheme = ApplyAppearance,
         };
 
         _back = Ui.Btn("رجوع", () => navigator.Back(), BtnKind.Quiet, small: true);
@@ -105,6 +108,23 @@ public sealed class MainWindow : Window
         BuildNav();
         Select("home");
         _store.Changed += () => { };
+    }
+
+    /// <summary>Switches the palette and rebuilds the whole window, sidebar included.</summary>
+    public void ApplyAppearance()
+    {
+        var dark = _store.Appearance switch
+        {
+            "dark" => true,
+            "light" => false,
+            _ => PlatformSettings?.GetColorValues().ThemeVariant == Avalonia.Platform.PlatformThemeVariant.Dark,
+        };
+        Palette.Current = dark ? Palette.Dark : Palette.Light;
+        RequestedThemeVariant = dark ? Avalonia.Styling.ThemeVariant.Dark : Avalonia.Styling.ThemeVariant.Light;
+        Background = new SolidColorBrush(Palette.Current.Canvas);
+        Content = BuildLayout();
+        BuildNav();
+        Select(_current);
     }
 
     private Control BuildLayout()

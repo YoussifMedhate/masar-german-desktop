@@ -15,6 +15,7 @@
     <PackageReference Include="Avalonia" Version="11.3.24" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="PDFtoImage" Version="4.1.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Masar.Core/Masar.Core.csproj" />

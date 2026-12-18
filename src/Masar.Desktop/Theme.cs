@@ -126,7 +126,7 @@ public sealed class Palette
 public static class Fonts
 {
     public const string CairoPath = "avares://Masar.Desktop/Assets/Fonts#Cairo";
-    public const string IpaPath = "avares://Masar.Desktop/Assets/Fonts#IpaSans";
+    public const string IpaPath = "avares://Masar.Desktop/Assets/Fonts#DejaVu Sans";
 
     public static readonly FontFamily Cairo = new(CairoPath);
     public static readonly FontFamily Ipa = new(IpaPath);

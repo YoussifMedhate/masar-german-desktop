@@ -328,12 +328,11 @@ public static class Ui
     /// <summary>Frames a page stack: centred, capped at a readable width, and scrollable.</summary>
     public static ScrollViewer PageFrom(StackPanel stack)
     {
-        stack.MaxWidth = 1020;
-        stack.HorizontalAlignment = HorizontalAlignment.Center;
+        stack.HorizontalAlignment = HorizontalAlignment.Stretch;
         stack.Margin = new Thickness(26, 22, 26, 34);
         return new ScrollViewer
         {
-            Content = stack,
+            Content = new PageFrame { Child = stack },
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             Padding = new Thickness(0),
