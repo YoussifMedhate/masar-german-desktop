@@ -12,7 +12,7 @@ namespace Masar.Core;
 /// </summary>
 public static class Text
 {
-    public const string AppVersion = "1.0.0";
+    public const string AppVersion = "1.0.1";
 
     private const string IsoStart = "\u2066";
     private const string IsoEnd = "\u2069";

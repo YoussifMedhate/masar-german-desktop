@@ -40,6 +40,7 @@ public sealed class MainWindow : Window
         FlowDirection = FlowDirection.RightToLeft;
         FontFamily = Fonts.Cairo;
         Background = new SolidColorBrush(Palette.Current.Canvas);
+        Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://Masar.Desktop/Assets/masar.ico")));
 
         _sections = new List<(string, string, Func<AppCtx, Control>)>
         {

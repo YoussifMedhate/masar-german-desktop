@@ -6,7 +6,7 @@
   <p><em>The German course for Arabic speakers, from the alphabet to a B1 mock exam, as an offline .NET desktop app.</em></p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-1.0.0-127A5B" alt="version 1.0.0">
+    <img src="https://img.shields.io/badge/version-1.0.1-127A5B" alt="version 1.0.1">
     <img src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet" alt=".NET 8">
     <img src="https://img.shields.io/badge/Avalonia-11.3-8B44AC" alt="Avalonia 11.3">
     <img src="https://img.shields.io/badge/platform-Windows%20x64-0078D4?logo=windows" alt="Windows x64">
@@ -224,6 +224,17 @@ dotnet publish src/Masar.Desktop -c Release -r win-x64 --self-contained true -o 
 The result is a folder with `Masar.Desktop.exe` inside; it needs no .NET
 installation on the machine. Zip the folder and it runs anywhere on Windows x64.
 
+**Installing it**
+
+Two ways, both in `installer/`:
+
+- `install.ps1` — run it from the published folder (or next to it). It copies
+  the app to `%LOCALAPPDATA%\Programs\MasarGerman`, adds a Start menu entry and
+  a desktop shortcut, and registers it in Apps & features with an uninstall
+  script. Your progress in `%APPDATA%\MasarGerman` is left alone.
+- `MasarGerman.iss` — an Inno Setup script that builds a single
+  `masar-german-setup-1.0.1.exe` on Windows.
+
 </details>
 
 <p align="right"><a href="#contents">↑ back to contents</a></p>
@@ -239,8 +250,13 @@ src/
     Assets/Fonts/        Cairo (Arabic + Latin) and the IPA subset
     Views/               one file per screen
     Ui.cs, Theme.cs      the shared widgets and the design tokens
+tests/
+  Masar.Core.Tests/      25 tests over the store, the scheduler and the screens' numbers
 tools/
   Masar.Shots/           renders the README screenshots from the real windows
+installer/
+  install.ps1            one-file installer for Windows
+  MasarGerman.iss        Inno Setup script for a single setup.exe
 docs/
   banner.png             the header image
   screenshots/           the screens used above
@@ -308,19 +324,50 @@ the progress file stays exactly the phone's.
 
 <p align="right"><a href="#contents">↑ back to contents</a></p>
 
+## Testing
+
+<details>
+<summary><b>What the tests cover, and how to run them</b></summary>
+
+25 tests in `tests/Masar.Core.Tests`, run against the core library with no UI:
+
+```bash
+dotnet test
+```
+
+They cover the scheduler (a first answer schedules a card forward, a forgotten
+card comes back sooner than a remembered one, the interval grows with
+stability), the store (one card per word across lessons, XP paid once, a
+progress file that round-trips, a newer file refused), the backup (round trip,
+and a checksum that catches a file edited by hand), search normalisation in
+Arabic and German, the Anki export, and the three figures on the review and
+exam screens:
+
+- `ReviewPlanTests` pins that the whole schedule and one sitting are different
+  numbers, that a sitting never exceeds the session cap, and that the daily
+  new-word figure never exceeds the cap while his own words are counted apart.
+- `ExamPlanTests` pins that the written and speaking times are counted apart,
+  that the header label names both, and that speaking is never scored.
+
+</details>
+
+<p align="right"><a href="#contents">↑ back to contents</a></p>
+
 ## Version and changelog
 
 <details>
 <summary><b>Current version and what landed</b></summary>
 
-Current: **1.0.0**, the first desktop build.
+Current: **1.0.1**.
 
 | Version | What landed |
 | --- | --- |
 | 1.0.0 | The whole course on Windows: levels, lessons with the printed book and the videos, sittings, the recall check, FSRS-5 review with the daily cap and the session cap, grammar cards, the CEFR passport, unit checkpoints, graded reading and listening, production practice, shadowing, minimal pairs, your own words, search, Anki export, the timed mock exam, the placement test, error diagnosis, XP and stats, the daily plan, backup with five rolling copies, and the reminder through Task Scheduler. |
 
-Still to come: an app icon and an installer, and a test project for the core
-logic (the phone's 223 tests are the reference for what to port).
+| 1.0.1 | The three review and exam figures fixed and pinned by tests: the schedule total and one sitting are labelled apart, the daily new-word figure can no longer read over its cap, and the mock exam header says the 65 minutes are the scored sections, with speaking on top. App icon, a PowerShell installer and an Inno Setup script. |
+
+Still to come: more of the phone's tests ported (223 there, 25 here), and a
+signed setup.exe built on Windows from `installer/MasarGerman.iss`.
 
 </details>
 

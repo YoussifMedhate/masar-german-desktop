@@ -75,7 +75,7 @@ internal sealed class MockExamScreen
         var stack = Ui.Col(12);
         stack.Children.Add(Ui.PageHeader("امتحان " + _level.Code + " التجريبي",
             "نفس أوقات جوته الرسمية لكل جزء. القراءة والكتابة والسمع بيتقاسوا، والكلام تدريب من غير درجة.",
-            "الوقت الكلي " + (int)_plan.WrittenTime.TotalMinutes + " دقيقة"));
+            _plan.TimeLabel));
         foreach (var section in _plan.Sections)
         {
             stack.Children.Add(Ui.Card(Ui.Row(10,

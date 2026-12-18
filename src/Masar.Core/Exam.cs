@@ -102,7 +102,22 @@ public sealed class ExamPlan
 
     public int TotalQuestions => Sections.Sum(section => section.Questions);
 
+    /// <summary>The scored sections only: the written part of the exam.</summary>
     public TimeSpan WrittenTime => TimeSpan.FromMinutes(Sections.Where(section => section.Id != "sprechen").Sum(section => section.Minutes));
+
+    /// <summary>The speaking section, which is practice and carries no score.</summary>
+    public TimeSpan SpeakingTime => TimeSpan.FromMinutes(Sections.Where(section => section.Id == "sprechen").Sum(section => section.Minutes));
+
+    /// <summary>Every section, scored or not.</summary>
+    public TimeSpan TotalTime => WrittenTime + SpeakingTime;
+
+    /// <summary>
+    /// The header line, worded so 65 cannot be read as the whole exam: 65 is
+    /// the three scored sections, and speaking adds 15 on top of it.
+    /// </summary>
+    public string TimeLabel =>
+        "القراءة والكتابة والسمع " + (int)WrittenTime.TotalMinutes + " دقيقة · الكلام "
+        + (int)SpeakingTime.TotalMinutes + " دقيقة تدريب من غير درجة";
 }
 
 /// <summary>
