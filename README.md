@@ -233,7 +233,7 @@ Two ways, both in `installer/`:
   a desktop shortcut, and registers it in Apps & features with an uninstall
   script. Your progress in `%APPDATA%\MasarGerman` is left alone.
 - `MasarGerman.iss` — an Inno Setup script that builds a single
-  `masar-german-setup-1.0.1.exe` on Windows.
+  `masar-german-setup-1.0.2.exe` on Windows.
 
 </details>
 

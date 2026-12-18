@@ -43,7 +43,7 @@ $desktopShortcut.Save()
 $uninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\MasarGerman"
 New-Item -Path $uninstallKey -Force | Out-Null
 Set-ItemProperty -Path $uninstallKey -Name "DisplayName" -Value "Masar German (مسار ألماني)"
-Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "1.0.0"
+Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "1.0.2"
 Set-ItemProperty -Path $uninstallKey -Name "Publisher" -Value "Youssif Medhate"
 Set-ItemProperty -Path $uninstallKey -Name "InstallLocation" -Value $target
 Set-ItemProperty -Path $uninstallKey -Name "DisplayIcon" -Value (Join-Path $target "Masar.Desktop.exe")

@@ -63,3 +63,42 @@ public class CapTests
         Assert.Equal(15, tomorrow.NewRoomToday);
     }
 }
+
+/// <summary>
+/// An imported file replaces the whole progress, including the parts it does
+/// not mention: a grammar card or a mock exam from before the import must not
+/// survive it.
+/// </summary>
+public class ImportTests
+{
+    private static readonly DateTime Now = new(2026, 12, 18, 10, 0, 0);
+
+    [Fact]
+    public void Importing_clears_what_the_file_does_not_carry()
+    {
+        var store = Fixtures.MakeStore(lessons: 2, wordsPerLesson: 5, now: Now);
+        store.AnswerRule("plural", true);
+        store.StartExam(ExamPlan.ForLevel("A1"));
+        Assert.NotEmpty(store.Grammar);
+        Assert.NotNull(store.ExamAttempt);
+
+        var empty = Fixtures.MakeStore(lessons: 2, wordsPerLesson: 5, now: Now).ExportJson();
+        store.ImportJson(empty);
+
+        Assert.Empty(store.Grammar);
+        Assert.Null(store.ExamAttempt);
+    }
+
+    [Fact]
+    public void Importing_keeps_what_the_file_carries()
+    {
+        var source = Fixtures.MakeStore(lessons: 2, wordsPerLesson: 5, now: Now);
+        source.AnswerRule("plural", true);
+        var target = Fixtures.MakeStore(lessons: 2, wordsPerLesson: 5, now: Now);
+
+        target.ImportJson(source.ExportJson());
+
+        Assert.Single(target.Grammar);
+        Assert.Equal(1, target.Grammar["plural"].Right);
+    }
+}

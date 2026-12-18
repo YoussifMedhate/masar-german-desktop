@@ -18,10 +18,11 @@ public sealed class MainWindow : Window
     private readonly Store _store;
     private readonly AppCtx _context;
     private readonly ContentControl _host = new();
-    private readonly TextBlock _title = new();
-    private readonly Button _back;
-    private readonly Border _toast;
-    private readonly TextBlock _toastText = new();
+    private TextBlock _title = new();
+    private Button _back = null!;
+    private readonly Navigator _navigator;
+    private Border _toast = null!;
+    private TextBlock _toastText = new();
     private readonly DispatcherTimer _toastTimer = new();
     private readonly List<(string Key, string Label, Func<AppCtx, Control> Build)> _sections;
     private readonly DesktopSettings _settings = new();
@@ -60,6 +61,7 @@ public sealed class MainWindow : Window
         };
 
         var navigator = new Navigator(_host);
+        _navigator = navigator;
         navigator.Changed += () =>
         {
             _title.Text = navigator.Title;
@@ -81,32 +83,6 @@ public sealed class MainWindow : Window
 
         navigator.StackChanged += () => _context.ScreenCache.Clear();
 
-        _back = Ui.Btn("رجوع", () => navigator.Back(), BtnKind.Quiet, small: true);
-        _back.IsVisible = false;
-
-        _toastText.FontFamily = Fonts.Cairo;
-        _toastText.FontSize = 13;
-        _toastText.Foreground = new SolidColorBrush(Palette.Current.SidebarText);
-        _toastText.TextWrapping = TextWrapping.Wrap;
-        _toast = new Border
-        {
-            Background = new SolidColorBrush(Palette.Current.Sidebar),
-            CornerRadius = new CornerRadius(10),
-            Padding = new Thickness(16, 11),
-            Child = _toastText,
-            IsVisible = false,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Bottom,
-            Margin = new Thickness(0, 0, 0, 22),
-            MaxWidth = 640,
-        };
-        _toastTimer.Interval = TimeSpan.FromSeconds(3.4);
-        _toastTimer.Tick += (_, _) =>
-        {
-            _toast.IsVisible = false;
-            _toastTimer.Stop();
-        };
-
         Content = BuildLayout();
         BuildNav();
         Select("home");
@@ -124,14 +100,69 @@ public sealed class MainWindow : Window
         };
         Palette.Current = dark ? Palette.Dark : Palette.Light;
         RequestedThemeVariant = dark ? Avalonia.Styling.ThemeVariant.Dark : Avalonia.Styling.ThemeVariant.Light;
+        // Every screen paints with the palette it was built with, so nothing
+        // built in the old one may be reused.
+        _context.ScreenCache.Clear();
         Background = new SolidColorBrush(Palette.Current.Canvas);
         Content = BuildLayout();
         BuildNav();
         Select(_current);
     }
 
+
+    /// <summary>The little message bar. Built with the layout, because a control cannot sit in two parents.</summary>
+    private Border BuildToast()
+    {
+        _toastText = new TextBlock
+        {
+            FontFamily = Fonts.Cairo,
+            FontSize = 13,
+            Foreground = new SolidColorBrush(Palette.Current.SidebarText),
+            TextWrapping = TextWrapping.Wrap,
+        };
+        _toastTimer.Interval = TimeSpan.FromSeconds(3.4);
+        _toastTimer.Tick += (_, _) =>
+        {
+            _toast.IsVisible = false;
+            _toastTimer.Stop();
+        };
+        return new Border
+        {
+            Background = new SolidColorBrush(Palette.Current.Sidebar),
+            CornerRadius = new CornerRadius(10),
+            Padding = new Thickness(16, 11),
+            Child = _toastText,
+            IsVisible = false,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(0, 0, 0, 22),
+            MaxWidth = 640,
+        };
+    }
+
+    /// <summary>Takes a control out of whatever holds it, so a rebuilt layout can adopt it.</summary>
+    private static void Detach(Control control)
+    {
+        switch (control.Parent)
+        {
+            case Panel panel:
+                panel.Children.Remove(control);
+                break;
+            case Decorator decorator:
+                decorator.Child = null;
+                break;
+            case ContentControl content:
+                content.Content = null;
+                break;
+        }
+    }
+
     private Control BuildLayout()
     {
+        // The page host and the nav list survive a palette change, so they are
+        // taken out of the old layout before the new one adopts them.
+        Detach(_host);
+        Detach(_navList);
         var palette = Palette.Current;
         var sidebar = new Border
         {
@@ -157,11 +188,23 @@ public sealed class MainWindow : Window
         DockPanel.SetDock((Control)((DockPanel)sidebar.Child!).Children[0], Dock.Top);
         DockPanel.SetDock((Control)((DockPanel)sidebar.Child!).Children[1], Dock.Bottom);
 
-        _title.FontFamily = Fonts.Cairo;
-        _title.FontSize = 17;
-        _title.FontWeight = FontWeight.Bold;
-        _title.Foreground = new SolidColorBrush(palette.Ink);
-        _title.VerticalAlignment = VerticalAlignment.Center;
+        // The bar is rebuilt whenever the palette changes, so its back button is
+        // made here rather than kept from the previous layout: a control cannot
+        // be in two parents, and reusing it threw on a theme switch.
+        _back = Ui.Btn("رجوع", () => _navigator.Back(), BtnKind.Quiet, small: true);
+        _back.IsVisible = _navigator.CanGoBack;
+
+        // A fresh title block for each layout: the old one still belongs to the
+        // bar that is being replaced.
+        _title = new TextBlock
+        {
+            Text = _navigator.Title,
+            FontFamily = Fonts.Cairo,
+            FontSize = 17,
+            FontWeight = FontWeight.Bold,
+            Foreground = new SolidColorBrush(palette.Ink),
+            VerticalAlignment = VerticalAlignment.Center,
+        };
 
         var topBar = new Border
         {
@@ -185,6 +228,7 @@ public sealed class MainWindow : Window
         root.Children.Add(sidebar);
         root.Children.Add(page);
 
+        _toast = BuildToast();
         var overlay = new Panel();
         overlay.Children.Add(root);
         overlay.Children.Add(_toast);

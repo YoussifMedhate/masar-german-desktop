@@ -3,7 +3,7 @@
 ; The PowerShell installer in this folder does the same job without Inno Setup.
 
 #define AppName "Masar German"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.2"
 #define AppPublisher "Youssif Medhate"
 #define AppExe "Masar.Desktop.exe"
 

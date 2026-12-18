@@ -101,3 +101,41 @@ public class StateTests
         window.Close();
     }
 }
+
+/// <summary>
+/// Switching the appearance rebuilds every screen with the new palette, so no
+/// screen built with the old one may be reused.
+/// </summary>
+public class ThemeTests
+{
+    [AvaloniaFact]
+    public void Switching_the_appearance_throws_away_the_old_screens()
+    {
+        var level = new Level("A1", "A1", "خط", new List<Lesson>
+        {
+            new("a1-l1", 1, "درس", "Lektion", "هدف", Array.Empty<Video>(), Array.Empty<Note>(),
+                new[] { new Word("das Haus", "البيت") }),
+        });
+        var store = new Store(new MemoryStorage(), new List<Level> { level }, () => new DateTime(2026, 12, 18, 18, 0, 0));
+        store.Load();
+        var window = new MainWindow(store, new Dictionary<string, List<ReadingText>>(), ".");
+        window.Width = 1228;
+        window.Height = 691;
+        window.Show();
+
+        window.Select("levels");
+        window.PushForShot("الدرس", ctx => Masar.Desktop.Views.LessonView.Build(ctx, level.Lessons[0]));
+        window.CaptureRenderedFrame();
+        Assert.NotEmpty(window.ContextForTests.ScreenCache);
+
+        store.SetAppearance("dark");
+        window.ApplyAppearance();
+
+        Assert.Empty(window.ContextForTests.ScreenCache);
+        Assert.True(Palette.Current.IsDark);
+        store.SetAppearance("light");
+        window.ApplyAppearance();
+        Assert.False(Palette.Current.IsDark);
+        window.Close();
+    }
+}

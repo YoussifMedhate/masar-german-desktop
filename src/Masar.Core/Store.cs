@@ -323,7 +323,10 @@ public sealed class Store
         Favourites.Clear();
         foreach (var key in Js.Arr(data, "favs")) Favourites.Add(Js.S(key));
 
-        if (data["exam"] is JsonObject exam) ExamAttempt = ExamAttempt.FromJson(exam);
+        // A file replaces everything: an attempt or a grammar card that the
+        // file does not carry must not survive the import.
+        ExamAttempt = data["exam"] is JsonObject exam ? ExamAttempt.FromJson(exam) : null;
+        Grammar.Clear();
         if (data["grammar"] is JsonObject grammar)
             foreach (var (key, value) in grammar)
                 if (value is JsonObject entry) Grammar[key] = GrammarState.FromJson(entry);
